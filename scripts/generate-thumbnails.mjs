@@ -12,6 +12,13 @@ const IMAGES_DIR = join(ROOT, "assets", "images");
 
 const PORTFOLIO_ITEMS = [
   {
+    id: "somlee",
+    base: "somlee.co.uk",
+    heroSrc: "somlee.co.uk-hero.png",
+    fullSrc: "somlee.co.uk-full.png",
+    mobileSrc: "somlee.co.uk-mobile.png"
+  },
+  {
     id: "harrogate-jagwar",
     base: "harrogatejagwar.co.uk",
     heroSrc: "harrogatejagwar.co.uk-hero.png",
@@ -30,14 +37,14 @@ const PORTFOLIO_ITEMS = [
     base: "established-home-improvements",
     heroSrc: "established-home-improvements-hero.png",
     fullSrc: "established-home-improvements-full.png",
-    mobileSrc: "established-home-improvements-mobile.png"
+    mobileSrc: "Established-Home-Improvements-mobile.png"
   },
   {
     id: "fliss-and-ivy",
     base: "fliss-&-ivy",
     heroSrc: "fliss-&-ivy-hero.png",
     fullSrc: "fliss-&-ivy-full.png",
-    mobileSrc: "fliss-&-Ivy-mobile.png"
+    mobileSrc: "fliss-&-ivy-mobile.png"
   },
   {
     id: "halo-hair-design",
@@ -107,10 +114,10 @@ async function main() {
         .png({ compressionLevel: 9, quality: 80 })
         .toFile(globePng);
 
-      // 800x600 for portfolio marquee cards & grid cards
+      // 800x600 for portfolio marquee cards & grid cards (quality 72 keeps cards light)
       await sharp(heroPath)
         .resize(800, 600, { fit: "cover", position: "top" })
-        .webp({ quality: 80, effort: 6 })
+        .webp({ quality: 72, effort: 6 })
         .toFile(thumbWebp);
 
       await sharp(heroPath)
@@ -139,7 +146,7 @@ async function main() {
 
       await sharp(fullPath)
         .resize(1280, null, { withoutEnlargement: true })
-        .webp({ quality: 78, effort: 5 })
+        .webp({ quality: 70, effort: 6 })
         .toFile(fullWebp);
 
       await sharp(fullPath)
@@ -164,7 +171,7 @@ async function main() {
 
       await sharp(mobilePath)
         .resize(600, null, { withoutEnlargement: true })
-        .webp({ quality: 78, effort: 5 })
+        .webp({ quality: 70, effort: 6 })
         .toFile(mobileWebp);
 
       await sharp(mobilePath)

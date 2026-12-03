@@ -2186,3 +2186,7 @@ input:focus, select:focus, textarea:focus {
 }
 
 
+
+/* Keep preview-modal header buttons on one line */
+.viewport-btn,
+.preview-header-right .btn { white-space: nowrap; }

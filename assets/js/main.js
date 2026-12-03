@@ -29,12 +29,26 @@
   }
 
   /**
-   * Centralised 8-Item Portfolio Array (Strictly 8 genuine project examples — no duplicates)
+   * Centralised 9-Item Portfolio Array (Strictly 9 genuine project examples — no duplicates)
    * CRITICAL BUSINESS RULE:
-   * Only Harrogate Jagwar Specialists and Ellavate Dogs may display liveUrl.
+   * Only live client sites (Somlee, Harrogate Jagwar Specialists and Ellavate Dogs) may display liveUrl.
    * All other bespoke industry designs must set liveUrl: null.
    */
   var PORTFOLIO_ITEMS = [
+    {
+      id: "somlee",
+      name: "Somlee Sports Massage & Recovery",
+      industry: "Sports Massage & Recovery • Otley",
+      description: "Warm, calming website for an Otley massage studio, with clear treatment prices, 5-star Google reviews and one-tap booking by phone or WhatsApp.",
+      heroImg: "assets/portfolio/somlee.co.uk-thumb.webp",
+      thumbImg: "assets/portfolio/somlee.co.uk-thumb.webp",
+      globeImg: "assets/portfolio/somlee.co.uk-globe.webp",
+      fullImg: "assets/portfolio/somlee.co.uk-full.webp",
+      mobileImg: "assets/portfolio/somlee.co.uk-mobile.webp",
+      liveUrl: "https://somlee.co.uk",
+      displayUrl: "https://somlee.co.uk",
+      tags: ["Custom Design", "Clear Treatment Prices", "One-Tap Booking", "Live Client"]
+    },
     {
       id: "harrogate-jagwar",
       name: "Harrogate Jagwar Specialists",
@@ -401,12 +415,12 @@
     var showcaseWrap = document.getElementById("showcaseMarqueeWrap");
     if (!showcaseWrap) return;
 
-    // Distribute the 8 unique portfolio items across 2 alternating rows (4 items each)
-    // Row 1: items 0, 1, 2, 3
-    // Row 2: items 4, 5, 6, 7
+    // Distribute the 9 unique portfolio items across 2 alternating rows
+    // Row 1: items 0-4 (newest first, led by Somlee)
+    // Row 2: items 5-8
     var rows = [
-      { id: "marqueeRow1", items: [PORTFOLIO_ITEMS[0], PORTFOLIO_ITEMS[1], PORTFOLIO_ITEMS[2], PORTFOLIO_ITEMS[3]] },
-      { id: "marqueeRow2", items: [PORTFOLIO_ITEMS[4], PORTFOLIO_ITEMS[5], PORTFOLIO_ITEMS[6], PORTFOLIO_ITEMS[7]] }
+      { id: "marqueeRow1", items: PORTFOLIO_ITEMS.slice(0, 5) },
+      { id: "marqueeRow2", items: PORTFOLIO_ITEMS.slice(5, 9) }
     ];
 
     rows.forEach(function (rowConfig) {
@@ -574,7 +588,7 @@
 
     /**
      * CRITICAL BUSINESS RULE:
-     * Only Harrogate Jagwar Specialists and Ellavate Dogs may display liveUrl.
+     * Only live client sites (Somlee, Harrogate Jagwar, Ellavate Dogs) may display liveUrl.
      * For all other design sites, liveUrl is null and this button is hidden.
      */
     if (liveLink) {
