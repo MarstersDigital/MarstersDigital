@@ -407,7 +407,7 @@
       }
       var tile = e.target.closest(".globe-tile");
       if (tile && tile.dataset.projectId) {
-        openPreviewModal(tile.dataset.projectId);
+        openProject(tile.dataset.projectId);
       }
     });
   }
@@ -448,18 +448,18 @@
           '<div class="marquee-card-overlay">' +
             '<span class="marquee-pill">' +
               '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>' +
-              'Click to explore full page' +
+              (item.caseStudyUrl ? 'Read the case study' : 'Click to explore full page') +
             '</span>' +
           '</div>';
 
         card.addEventListener("click", function () {
-          openPreviewModal(item.id);
+          openProject(item.id);
         });
 
         card.addEventListener("keydown", function (e) {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
-            openPreviewModal(item.id);
+            openProject(item.id);
           }
         });
 
@@ -534,7 +534,7 @@
       if (trigger) {
         e.preventDefault();
         var id = trigger.getAttribute("data-open-preview");
-        if (id) openPreviewModal(id);
+        if (id) openProject(id);
       }
     });
 
@@ -544,10 +544,20 @@
         if (trigger) {
           e.preventDefault();
           var id = trigger.getAttribute("data-open-preview");
-          if (id) openPreviewModal(id);
+          if (id) openProject(id);
         }
       }
     });
+  }
+
+  // Live client sites go straight to their case study page; design concepts open the full-page preview.
+  function openProject(projectId) {
+    var project = PORTFOLIO_ITEMS.find(function (p) { return p.id === projectId; });
+    if (project && project.caseStudyUrl) {
+      window.location.href = project.caseStudyUrl;
+      return;
+    }
+    openPreviewModal(projectId);
   }
 
   function openPreviewModal(projectId) {
