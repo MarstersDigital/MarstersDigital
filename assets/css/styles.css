@@ -2190,3 +2190,67 @@ input:focus, select:focus, textarea:focus {
 /* Keep preview-modal header buttons on one line */
 .viewport-btn,
 .preview-header-right .btn { white-space: nowrap; }
+
+/* ============================================================
+   CASE STUDY PAGES (/portfolio/<project>)
+   ============================================================ */
+.cs-hero { padding: 72px 0 40px; }
+.cs-hero-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 3rem; align-items: start; }
+.cs-hero h1 { margin: 0.5rem 0 1.25rem; }
+.cs-hero .lead { margin-bottom: 2rem; }
+.cs-hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.cs-glance { padding: 1.75rem 1.75rem 1.5rem; }
+.cs-glance:hover { transform: none; }
+.cs-glance h2 { font-size: 1.15rem; margin-bottom: 1rem; }
+.cs-glance dl { display: grid; gap: 0.85rem; }
+.cs-glance dt { font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.cs-glance dd { color: var(--heading); font-weight: 500; }
+.cs-glance dd a { color: var(--accent-1-dark); text-decoration: underline; text-underline-offset: 3px; }
+.cs-glance .portfolio-meta { margin: 0.35rem 0 0; }
+.cs-credit { display: flex; align-items: center; gap: 0.75rem; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--border); font-size: 0.9rem; }
+.cs-credit img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+.cs-credit strong { display: block; color: var(--heading); }
+
+.cs-showcase { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: end; }
+.cs-browser { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-lift); }
+.cs-browser-bar { display: flex; align-items: center; gap: 0.75rem; padding: 0.7rem 1rem; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+.cs-browser-dots { display: flex; gap: 6px; }
+.cs-browser-dots span { width: 10px; height: 10px; border-radius: 50%; background: #CBD5E1; }
+.cs-browser-dots span:nth-child(1) { background: #EF4444; }
+.cs-browser-dots span:nth-child(2) { background: #F59E0B; }
+.cs-browser-dots span:nth-child(3) { background: #10B981; }
+.cs-browser-url { flex: 1; font-size: 0.8rem; color: var(--muted); background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 0.25rem 0.9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cs-scroll { height: 540px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.cs-scroll img { display: block; width: 100%; height: auto; }
+.cs-phone { width: 270px; padding: 12px; background: #1B2733; border-radius: 40px; box-shadow: var(--shadow-lift); }
+.cs-phone .cs-scroll { height: 520px; border-radius: 30px; background: #fff; scrollbar-width: none; }
+.cs-phone .cs-scroll::-webkit-scrollbar { display: none; }
+.cs-scroll-hint { text-align: center; font-size: 0.85rem; color: var(--muted); margin-top: 1rem; }
+
+.cs-body { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: start; }
+.cs-body h2 { margin-bottom: 1rem; }
+.cs-body p + p { margin-top: 1rem; }
+.cs-features { display: grid; gap: 1.25rem; }
+.cs-feature { display: flex; gap: 1rem; padding: 1.35rem 1.4rem; }
+.cs-feature:hover { transform: none; }
+.cs-feature .feature-check { margin-top: 0.1rem; }
+.cs-feature h3 { font-size: 1.05rem; margin-bottom: 0.3rem; }
+.cs-feature p { font-size: 0.95rem; }
+
+.cs-quote { max-width: 820px; margin: 0 auto; text-align: center; }
+.cs-quote blockquote { font-family: var(--font-display); font-size: 1.6rem; line-height: 1.4; color: var(--heading); }
+.cs-quote cite { display: block; margin-top: 1rem; font-style: normal; color: var(--muted); }
+
+.cs-contact-row { display: flex; gap: 1.25rem; justify-content: center; flex-wrap: wrap; margin-top: 1.25rem; font-size: 0.95rem; }
+.cs-contact-row a { color: var(--accent-1-dark); font-weight: 600; }
+
+@media (max-width: 1024px) {
+  .cs-hero-grid, .cs-body { grid-template-columns: 1fr; gap: 2.5rem; }
+}
+@media (max-width: 768px) {
+  .cs-showcase { grid-template-columns: 1fr; justify-items: center; }
+  .cs-browser { display: none; }
+  .cs-phone .cs-scroll { height: 500px; }
+  .cs-quote blockquote { font-size: 1.3rem; }
+}

@@ -18,6 +18,7 @@ const ITEMS = [
   "about.html",
   "contact.html",
   "portfolio.html",
+  "portfolio",
   "sitemap.xml",
   "robots.txt",
   "_redirects",

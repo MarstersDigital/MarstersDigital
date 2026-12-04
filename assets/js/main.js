@@ -31,7 +31,7 @@
   /**
    * Centralised 9-Item Portfolio Array (Strictly 9 genuine project examples — no duplicates)
    * CRITICAL BUSINESS RULE:
-   * Only live client sites (Somlee, Harrogate Jagwar Specialists and Ellavate Dogs) may display liveUrl.
+   * Only live client sites (Somlee, Harrogate Jagwar Specialists, Ellavate Dogs and The Hive Property Group) may display liveUrl.
    * All other bespoke industry designs must set liveUrl: null.
    */
   var PORTFOLIO_ITEMS = [
@@ -47,13 +47,14 @@
       mobileImg: "assets/portfolio/somlee.co.uk-mobile.webp",
       liveUrl: "https://somlee.co.uk",
       displayUrl: "https://somlee.co.uk",
+      caseStudyUrl: "/portfolio/somlee",
       tags: ["Custom Design", "Clear Treatment Prices", "One-Tap Booking", "Live Client"]
     },
     {
       id: "harrogate-jagwar",
       name: "Harrogate Jagwar Specialists",
-      industry: "Jaguar & Land Rover Specialist • Harrogate",
-      description: "Premium workshop website with custom service menus, instant booking, and mobile-optimised conversion paths.",
+      industry: "Jaguar Specialist • Harrogate",
+      description: "Sleek, premium website for an independent Jaguar specialist, with clear service menus, Google reviews and easy ways to call or find the workshop.",
       heroImg: "assets/portfolio/harrogatejagwar.co.uk-thumb.webp",
       thumbImg: "assets/portfolio/harrogatejagwar.co.uk-thumb.webp",
       globeImg: "assets/portfolio/harrogatejagwar.co.uk-globe.webp",
@@ -61,13 +62,14 @@
       mobileImg: "assets/portfolio/harrogatejagwar.co.uk-mobile.webp",
       liveUrl: "https://harrogatejagwar.co.uk",
       displayUrl: "https://harrogatejagwar.co.uk",
+      caseStudyUrl: "/portfolio/harrogate-jagwar",
       tags: ["Custom Design", "Super-Fast Mobile", "Google Friendly", "Live Client"]
     },
     {
       id: "ellavate-dogs",
       name: "Ellavate Dogs",
-      industry: "Canine Training & Behaviour • Newcastle",
-      description: "Modern, welcoming website built for a premier dog trainer. Clean service packages and seamless mobile enquiry flows.",
+      industry: "Dog Training & Behaviour • Newcastle",
+      description: "Friendly, modern website for a clinical animal behaviourist, with clear services, credentials up front, a page for vets and a simple enquiry form.",
       heroImg: "assets/portfolio/ellavatedogs.com-thumb.webp",
       thumbImg: "assets/portfolio/ellavatedogs.com-thumb.webp",
       globeImg: "assets/portfolio/ellavatedogs.com-globe.webp",
@@ -75,6 +77,7 @@
       mobileImg: "assets/portfolio/ellavatedogs.com-mobile.webp",
       liveUrl: "https://ellavatedogs.com",
       displayUrl: "https://ellavatedogs.com",
+      caseStudyUrl: "/portfolio/ellavate-dogs",
       tags: ["Custom Design", "Clean & Easy to Browse", "Simple Enquiries", "Live Client"]
     },
     {
@@ -151,15 +154,16 @@
       id: "the-hive-property-group",
       name: "The Hive Property Group",
       industry: "Bespoke Kitchens & Luxury Bathrooms • Harrogate",
-      description: "High-end residential renovation showcase featuring bespoke kitchen design, luxury wet rooms, before/after project sliders, and instant quote funnels.",
+      description: "Premium website for a Harrogate kitchen and bathroom specialist, with a live project feed, a clear five-step process and a free quote form.",
       heroImg: "assets/portfolio/the-hive-property-group-thumb.webp",
       thumbImg: "assets/portfolio/the-hive-property-group-thumb.webp",
       globeImg: "assets/portfolio/the-hive-property-group-globe.webp",
       fullImg: "assets/portfolio/the-hive-property-group-full.webp",
       mobileImg: "assets/portfolio/the-hive-property-group-mobile.webp",
-      liveUrl: null,
-      displayUrl: "https://thehivepropertygroup.co.uk (Design)",
-      tags: ["Bespoke Kitchens", "Luxury Bathrooms", "Transformation Sliders"]
+      liveUrl: "https://hivepg.co.uk",
+      displayUrl: "https://hivepg.co.uk",
+      caseStudyUrl: "/portfolio/the-hive-property-group",
+      tags: ["Custom Design", "Live Project Feed", "Free Quote Form", "Live Client"]
     }
   ];
 
@@ -588,9 +592,20 @@
 
     /**
      * CRITICAL BUSINESS RULE:
-     * Only live client sites (Somlee, Harrogate Jagwar, Ellavate Dogs) may display liveUrl.
+     * Only live client sites (Somlee, Harrogate Jagwar, Ellavate Dogs, The Hive Property Group) may display liveUrl.
      * For all other design sites, liveUrl is null and this button is hidden.
      */
+    var caseStudyLink = document.getElementById("previewCaseStudyLink");
+    if (caseStudyLink) {
+      if (project.caseStudyUrl) {
+        caseStudyLink.href = project.caseStudyUrl;
+        caseStudyLink.style.display = "inline-flex";
+      } else {
+        caseStudyLink.removeAttribute("href");
+        caseStudyLink.style.display = "none";
+      }
+    }
+
     if (liveLink) {
       if (project.liveUrl) {
         liveLink.href = project.liveUrl;
